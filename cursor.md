@@ -10,14 +10,15 @@ Ei file ta ei project e Cursor diye kaaj korar jonno mukhya guide. Naya member b
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [Cursor Setup](#cursor-setup)
-3. [Project Structure](#project-structure)
-4. [Rules & AI Context](#rules--ai-context)
-5. [Working with the Agent](#working-with-the-agent)
-6. [MCP & Integrations](#mcp--integrations)
-7. [Git Workflow](#git-workflow)
-8. [Best Practices](#best-practices)
-9. [Troubleshooting](#troubleshooting)
+2. [Language Conventions](#language-conventions)
+3. [Cursor Setup](#cursor-setup)
+4. [Project Structure](#project-structure)
+5. [Rules & AI Context](#rules--ai-context)
+6. [Working with the Agent](#working-with-the-agent)
+7. [MCP & Integrations](#mcp--integrations)
+8. [Git Workflow](#git-workflow)
+9. [Best Practices](#best-practices)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -49,6 +50,39 @@ Ei file ta ei project e Cursor diye kaaj korar jonno mukhya guide. Naya member b
 
 - *(Project er short-term goal gulo)*
 - *(Project er long-term goal gulo)*
+
+---
+
+## Language Conventions
+
+Project e dui rokom language rule follow korte hobe:
+
+### Website (User-facing content)
+
+**Default:** Website er sob kichu **English e** likhte hobe:
+
+| Include | Examples |
+|---------|----------|
+| Page titles & headings | `Welcome`, `About Us` |
+| Buttons & labels | `Sign In`, `Submit`, `Learn More` |
+| Form placeholders | `Enter your email` |
+| Error & success messages | `Invalid password`, `Saved successfully` |
+| Navigation & footer text | `Home`, `Contact`, `Privacy Policy` |
+| Meta tags & SEO | `title`, `description` in English |
+| API error responses (user-facing) | `{ "error": "Not found" }` |
+
+**Exception:** Jodi tumi **explicitly** website er content **Bangla te** likhte bolo, tokhon **বাংলা script e** likhbe — romanized Bangla na.
+
+### Chat (Cursor AI conversation)
+
+| Context | Language |
+|---------|----------|
+| User **Bangla te** likhle (roman ba বাংলা) | Agent **বাংলা script e** reply korbe |
+| User **English e** likhle | Agent **English e** reply korbe |
+
+Chat e Bangla reply **সবসময় বাংলা font/script e** hobe — "ami korchi" er moto romanized Bangla na. Technical term (Next.js, TypeScript, API, etc.) English e rakha jay.
+
+> Ei rule `.cursor/rules/language-conventions.mdc` e persist kora ache — prottek session e apply hobe.
 
 ---
 
@@ -133,6 +167,7 @@ Cursor AI ke project-specific guidance dite `.cursor/rules/` folder e rule file 
 
 ```
 .cursor/rules/
+  language-conventions.mdc   # Website English + chat language rules
   typescript-standards.mdc
   nextjs-patterns.mdc
   api-conventions.mdc
@@ -335,6 +370,8 @@ git status
 
 | Date | Change |
 |------|--------|
+| 2026-07-25 | Language rules refined — বাংলা script in chat; Bangla website on request |
+| 2026-07-25 | Language conventions — website English, chat Bangla/English |
 | 2026-07-24 | Tech stack updated — Node.js, TypeScript, Next.js |
 | 2026-07-24 | Initial Cursor project guide created |
 

@@ -1,0 +1,23 @@
+---
+description: Language rules — Bengali script for chat, English website unless user asks for Bangla
+alwaysApply: true
+---
+
+# Language Conventions
+
+## Chat (AI conversation)
+
+Always match the user's language. Use **Bengali script (বাংলা)** for Bangla — never romanized/transliterated Bangla in replies.
+
+- User writes in **Bangla** (romanized or বাংলা script) → reply in **বাংলা script**
+- User writes in **English** → reply in **English**
+
+Technical terms (Next.js, TypeScript, API, file paths, code) may stay in English inside Bangla replies.
+
+## Website (user-facing content)
+
+**Default:** All website content in **English** — UI text, headings, buttons, labels, errors, navigation, metadata, user-facing API messages.
+
+**Exception:** If the user **explicitly asks** for website content in Bangla, write it in **বাংলা script**.
+
+Applies to: `app/**`, `components/**`, and any user-facing copy in the codebase.
